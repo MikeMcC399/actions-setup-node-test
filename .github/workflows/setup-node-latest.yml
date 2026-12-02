@@ -16,7 +16,10 @@ jobs:
         latest:
           - 'false'
           - 'true'
-    name: Node.js ${{ matrix.node }} check-latest:(${{ matrix.latest }})
+        alpha:
+          - 'false'
+          - 'true'
+    name: Node.js ${{ matrix.node }} check-latest:(${{ matrix.latest }}) alpha:(${{ matrix.alpha }})
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -25,4 +28,5 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           check-latest: ${{ matrix.latest }}
+          allow-alpha: ${{ matrix.alpha }}
       - run: node --version
